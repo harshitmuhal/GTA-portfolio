@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+test-results
+playwright-report
+*.local
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example

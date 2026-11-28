@@ -1,0 +1,51 @@
+export const portfolio = {
+  name: 'Harshit Muhal',
+  role: 'Software Engineer 2',
+  company: 'Microsoft',
+  location: 'Hyderabad, India',
+  email: 'hrshtmuhal8@gmail.com',
+  github: 'https://github.com/harshitmuhal',
+  linkedin: 'https://www.linkedin.com/in/harshitmuhal/',
+  resume: '/Harshit-Muhal-Resume.pdf',
+  introduction:
+    'I build the systems behind the experience. At Microsoft, I work where cloud engineering meets applied AI: orchestrating APIs, making production more resilient, and turning complex workflows into intelligent, dependable services.',
+  impact: [
+    { value: '90%', label: 'faster incident resolution', detail: 'Automated remediation with Azure SRE Agent.', code: 'RESILIENCE' },
+    { value: '5×', label: 'production load capacity', detail: 'Asynchronous Azure processing for a Windows & Xbox service.', code: 'SCALE' },
+    { value: '$30K', label: 'annual Azure cost savings', detail: 'Re-engineered processing. Fewer dependencies. More headroom.', code: 'EFFICIENCY' },
+  ],
+  skills: [
+    {
+      id: 'ai', title: 'Applied intelligence', subtitle: 'Make complexity conversational.',
+      number: '01', symbol: '✳',
+      description: 'From retrieval to action. AI-powered API orchestration with Semantic Kernel, streaming chatbot responses, and automated production remediation.',
+      items: ['Azure OpenAI', 'Semantic Kernel', 'AI agents', 'Prompt engineering', 'Retrieval-Augmented Generation'],
+      evidence: 'Chatbot response time reduced from 40 seconds to 10 seconds.',
+      code: 'INTELLIGENCE ONLINE',
+    },
+    {
+      id: 'cloud', title: 'Cloud & infrastructure', subtitle: 'Built for the real world.',
+      number: '02', symbol: '⌁',
+      description: 'Event-driven infrastructure and asynchronous services, built to handle production pressure without unnecessary cost or operational friction.',
+      items: ['Azure Functions', 'Azure Service Bus', 'Azure Event Hubs', 'Azure Key Vault', 'Blob Storage', 'Storage Queues', 'Azure DevOps'],
+      evidence: 'Processing time cut from 7 minutes to 2 minutes for 5K+ devices.',
+      code: 'INFRASTRUCTURE READY',
+    },
+    {
+      id: 'backend', title: 'Backend engineering', subtitle: 'Strong foundations. No shortcuts.',
+      number: '03', symbol: '{ }',
+      description: 'Production services, API orchestration, and resilient asynchronous processing. Engineering that stays dependable after the launch.',
+      items: ['C#', '.NET Framework', '.NET Core', 'SQL', 'WCF microservices', 'Microsoft Graph API'],
+      evidence: 'Resolved 30+ monthly API failures through asynchronous processing.',
+      code: 'SYSTEMS OPERATIONAL',
+    },
+    {
+      id: 'data', title: 'Data & identity', subtitle: 'Trusted at every layer.',
+      number: '04', symbol: '◈',
+      description: 'Secure data access and modernization, from Cosmos DB SDK migration to managed identity adoption across Azure services.',
+      items: ['Cosmos DB', 'SQL Server', 'Managed Identities', 'Azure Active Directory'],
+      evidence: 'Led the end-to-end migration of Cosmos DB SDK from V2 to V3.',
+      code: 'ACCESS VERIFIED',
+    },
+  ],
+}
