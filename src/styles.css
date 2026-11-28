@@ -89,6 +89,7 @@ svg { flex-shrink: 0; }
 .scene { position: relative; }
 .scene-run { position: relative; height: 200svh; }
 .scene-panel { position: sticky; top: 0; height: 100svh; min-height: 700px; display: flex; align-items: center; padding: 140px 9% 145px; perspective: 1300px; }
+.hero .scene-panel { align-items: safe center; padding-top: 146px; }
 .panel-content { position: relative; width: 100%; max-width: 1150px; transform-origin: left center; }
 .chapter-kicker { font: 10px/1.6 var(--mono); letter-spacing: 1.3px; display: flex; align-items: center; gap: 12px; color: #dfc7cf; margin-bottom: 22px; }
 .chapter-kicker > span { color: #ffb7bd; }
@@ -98,7 +99,7 @@ h2 { font-size: clamp(72px, 8.5vw, 133px); text-shadow: 0 4px 35px #0e0e2055; }
 h2 em { font-style: normal; color: var(--pink); }
 .hero-content { max-width: 680px; }
 .hero-overline { font: 10px/1.6 var(--mono); letter-spacing: 1.8px; color: #e7b6bb; margin-bottom: 19px; }
-h1 { display: flex; flex-direction: column; font-size: clamp(125px, 13vw, 203px); line-height: .77; font-style: italic; transform: translateX(-5px); filter: drop-shadow(4px 5px 0 #67344988) drop-shadow(0 4px 20px #15122455); }
+h1 { display: flex; flex-direction: column; font-size: clamp(125px, min(13vw, 23svh), 203px); line-height: .77; font-style: italic; transform: translateX(-5px); filter: drop-shadow(4px 5px 0 #67344988) drop-shadow(0 4px 20px #15122455); }
 h1 > span { display: block; }
 h1 > span + span { margin-top: 9px; }
 .name-period { color: var(--pink); }
@@ -283,6 +284,7 @@ kbd { display: inline-block; font: 12px var(--mono); border: 1px solid #d5abc15e
   .world-status { left: 7%; top: 91px; font-size: 9px; letter-spacing: .5px; gap: 7px; }
   .world-status > span:last-child, .world-status > i { display: none; }
   .scene-panel { min-height: 700px; padding: 125px 8% 155px; }
+  .hero .scene-panel { padding-top: 128px; }
   .chapter-kicker { font-size: 9px; letter-spacing: .4px; gap: 8px; margin-bottom: 20px; }
   .hero-overline { font-size: 9px; letter-spacing: .7px; margin-bottom: 19px; }
   h1 { font-size: clamp(103px, 23.8vw, 176px); }
@@ -387,7 +389,7 @@ kbd { display: inline-block; font: 12px var(--mono); border: 1px solid #d5abc15e
 }
 @media (max-height: 760px) and (min-width: 761px) {
   .scene-panel { min-height: 600px; padding-top: 130px; padding-bottom: 140px; }
-  h1 { font-size: 133px; }
+  h1 { font-size: clamp(86px, calc(65svh - 300px), 133px); }
   .chapter-kicker { margin-bottom: 16px; }
   .hero-role { margin-top: 22px; }
   .hero-actions { margin-top: 21px; }

@@ -251,6 +251,30 @@ test('larger typography fits every scene and keeps controls clear on compact scr
   }
 })
 
+test('hero chapter clears the fixed status line on short and wide viewports', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openWorld(page)
+  await page.evaluate(() => document.fonts.ready)
+  const viewports = info.project.name === 'desktop'
+    ? [{ width: 1920, height: 800 }, { width: 1366, height: 768 }, { width: 1920, height: 761 }, { width: 1280, height: 600 }]
+    : [{ width: 390, height: 664 }, { width: 320, height: 740 }]
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect.poll(async () => {
+      const status = (await page.locator('.world-status').boundingBox())!
+      const chapter = (await page.locator('.hero-content .chapter-kicker').boundingBox())!
+      return chapter.y - status.y - status.height
+    }, { message: `Header and chapter collide at ${viewport.width}x${viewport.height}` }).toBeGreaterThanOrEqual(12)
+    const actions = (await page.locator('.hero-actions').boundingBox())!
+    const controls = (await page.locator('.director-controls').boundingBox())!
+    expect(actions.y + actions.height).toBeLessThan(controls.y)
+    if (process.env.CAPTURE_HEADER && viewport === viewports[0]) {
+      await page.screenshot({ path: info.outputPath('hero-header-clearance.png'), scale: 'css' })
+    }
+  }
+})
+
 test('unavailable WebGL retains the illustrated portfolio without broken controls', async ({ page }) => {
   await page.addInitScript(`const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl'||type==='webgl2')return null;return original.call(this,type,...args)}`)
   await page.emulateMedia({ reducedMotion: 'reduce' })
