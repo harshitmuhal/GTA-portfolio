@@ -151,6 +151,7 @@ test('drive mode accelerates, steers, and exits back to the portfolio', async ({
   await openWorld(page)
   await page.getByRole('button', { name: /DRIVE MODE/ }).click()
   await expect(page.locator('.portfolio')).toHaveClass(/is-driving/)
+  await expect(page.locator('.game-hud')).toBeVisible()
   await page.waitForTimeout(1400)
   const camera = page.locator('canvas')
   const start = (await camera.getAttribute('data-camera'))!.split(',').map(Number)
@@ -191,6 +192,63 @@ test('navigation reaches the correct dossier and nested contact finale', async (
   await page.getByRole('link', { name: 'Make contact', exact: true }).click()
   await expect(page).toHaveURL(/#contact$/)
   await expect(page.getByRole('link', { name: 'Download resume' })).toBeInViewport()
+})
+
+test('larger typography fits every scene and keeps controls clear on compact screens', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openWorld(page)
+  const initialViewport = page.viewportSize()!
+  const compact = info.project.name === 'mobile' ? { width: 320, height: 740 } : { width: 1024, height: 700 }
+  for (const viewport of [initialViewport, compact]) {
+    await page.setViewportSize(viewport)
+    for (const id of ['arrival', 'world', 'profile', 'arsenal', 'contact']) {
+      await goToScene(page, id)
+      const content = page.locator(id === 'arsenal' ? '.arsenal-content' : `#${id} .panel-content`).first()
+      const bounds = await content.boundingBox()
+      expect(bounds!.x).toBeGreaterThanOrEqual(0)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width)
+      const overflow = await content.evaluate(element => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        let node: Node | null
+        while ((node = walker.nextNode())) {
+          if (!node.textContent?.trim() || node.parentElement?.closest('[aria-hidden="true"]')) continue
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          const box = range.getBoundingClientRect()
+          if (box.width > 0 && (box.left < 0 || box.right > window.innerWidth)) return true
+        }
+        return false
+      })
+      expect(overflow, `${id} content overflows at ${viewport.width}px`).toBe(false)
+      if (id === 'arrival') {
+        const actions = (await page.locator('.hero-actions').boundingBox())!
+        const controls = (await page.locator('.director-controls').boundingBox())!
+        expect(actions.y + actions.height).toBeLessThan(controls.y)
+        if (await page.locator('.game-hud').isVisible()) {
+          expect(actions.y + actions.height).toBeLessThan((await page.locator('.game-hud').boundingBox())!.y)
+        }
+      }
+      if (['world', 'profile', 'arsenal'].includes(id)) {
+        const clearance = await content.evaluate(element => {
+          const scene = element.closest('.scene-run')!
+          return scene.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom
+        })
+        expect(clearance, `${id} content overlaps its next scene`).toBeGreaterThanOrEqual(0)
+      }
+      if (process.env.CAPTURE_TYPE && viewport === initialViewport && ['arrival', 'profile', 'arsenal', 'contact'].includes(id)) {
+        await page.screenshot({ path: info.outputPath(`readable-${id}.png`), scale: 'css' })
+      }
+    }
+    const controls = await page.locator('.director-controls').boundingBox()
+    expect(controls!.x).toBeGreaterThanOrEqual(0)
+    expect(controls!.x + controls!.width).toBeLessThanOrEqual(viewport.width)
+    for (const button of await page.locator('.director-controls > button').all()) {
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+    }
+    await page.getByRole('link', { name: 'Download resume' }).scrollIntoViewIfNeeded()
+    await expect(page.getByRole('link', { name: 'Download resume' })).toBeInViewport()
+    await page.getByRole('link', { name: 'Download resume' }).click({ trial: true })
+  }
 })
 
 test('unavailable WebGL retains the illustrated portfolio without broken controls', async ({ page }) => {
