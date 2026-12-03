@@ -47,14 +47,3 @@ The city is generated in `src/engine/` with native WebGL: no Three.js, downloade
 Barlow Condensed, DM Sans, and Space Mono are bundled locally through Fontsource, with their open-source licenses in the installed packages. The page makes no third-party font or image requests.
 
 The motion control pauses world simulation and removes scroll-driven content transforms. OS reduced-motion preferences are respected automatically; scene navigation still selects the correct static camera angle. Rendering pauses in background tabs. Pixel density is capped by a device-specific pixel budget; adaptive resolution recovers when performance improves. Derivative-filtered facade windows, mipmapped billboards, selective edge filtering, and Fresnel-reflective crossing ocean waves keep the world crisp. Mobile has adapted content layouts and touch driving controls.
-
-## Browser checks
-
-```sh
-npx playwright install chromium
-npm test
-```
-
-Tests build and serve the production bundle, then cover real WebGL startup, actual camera travel, automatic-tour cancellation, playable driving, touch controls, reduced-motion simulation pause, keyboard-accessible skills, contact navigation, resume delivery, narrow screens, runtime errors, and the no-WebGL fallback.
-
-On older macOS releases unsupported by Playwright's bundled Chromium, use an installed Google Chrome browser with `PLAYWRIGHT_CHROME_CHANNEL=chrome npm test`.
