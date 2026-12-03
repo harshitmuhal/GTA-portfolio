@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/animations/phoenix", "destination": "/index.html" },
+    { "source": "/animations/phoenix/", "destination": "/index.html" }
+  ]
+}

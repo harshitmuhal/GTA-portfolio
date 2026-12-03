@@ -11,6 +11,12 @@ An original real-time cinematic portfolio for Harshit Muhal. A continuous, proce
 - **Drive mode** puts the visitor behind the wheel: W/Up accelerates, S/Down brakes or reverses, A/D or Left/Right steers, Escape exits. Touch controls are included on mobile.
 - Replay the opening with the circular-arrow control. Motion can be paused at any time.
 
+## Animation lab
+
+`/animations/phoenix` is a separate, lazy-loaded SVG phoenix with artwork, silhouette, and animated wing-structure inspection modes. It does not change the portfolio's four scenes. Its 3.2-second hovering wingbeat uses articulated joints, feather lag, and deforming flame tongues; the design and motion direction were approved before finalizing the webpage. No video export is included.
+
+Artwork lives in `src/graphics/phoenix.ts`. `phoenix-motion.ts` calculates absolute-time poses and precomputes synchronized Web Animations keyframes at 60 fps. Flame silhouettes, inner heat, and hot cores deform in separate layers, avoiding expensive per-frame path morphing. Playback, pause, and seeking share one document timeline; no accumulating simulation or independent animation loops are used. Reduced motion starts paused. The download contains the still SVG. `vercel.json` supports direct navigation and refreshes on this route.
+
 ## Local development
 
 ```sh

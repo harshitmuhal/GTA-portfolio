@@ -9,8 +9,13 @@ import '@fontsource/space-mono/latin-400.css'
 import '@fontsource/space-mono/latin-700.css'
 import './styles.css'
 
+const PhoenixStudy = React.lazy(() => import('./components/PhoenixStudy'))
+const isPhoenixStudy = window.location.pathname.replace(/\/+$/, '') === '/animations/phoenix'
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    {isPhoenixStudy
+      ? <React.Suspense fallback={<div className="phx-loading">Preparing the design study...</div>}><PhoenixStudy /></React.Suspense>
+      : <App />}
   </React.StrictMode>,
 )
