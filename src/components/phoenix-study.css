@@ -1,4 +1,4 @@
-.phx-page { min-height: 100svh; background: #100d13; color: #f5dfc4; padding: 32px 5% 25px; }
+.phx-page { --phx-backdrop: #2d2731; min-height: 100svh; background: var(--phx-backdrop); color: #f5dfc4; padding: 32px 5% 25px; }
 .phx-header, .phx-footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 1540px; margin: auto; }
 .phx-header { padding-bottom: 27px; border-bottom: 1px solid #e8b88b24; }
 .phx-back, .phx-author { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; color: #e7cdb3; }
@@ -7,7 +7,7 @@
 .phx-author { font: 10px var(--mono); letter-spacing: 1px; }
 .phx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 295px; align-items: center; gap: 5%; max-width: 1540px; margin: 22px auto 34px; }
 .phx-study { min-width: 0; }
-.phx-art-board { background: #100d13; width: 100%; aspect-ratio: 1; }
+.phx-art-board { background: radial-gradient(ellipse at 50% 45%, #514047 0%, #3b303b 48%, var(--phx-backdrop) 75%); width: 100%; aspect-ratio: 1; }
 .phx-art-board > svg { display: block; width: 100%; height: 100%; overflow: hidden; }
 .phx-art-caption { display: flex; justify-content: space-between; gap: 20px; font: 9px/1.7 var(--mono); letter-spacing: 1px; padding-top: 16px; border-top: 1px solid #e8b88b24; color: #b39985; }
 .phx-art-board .rig-overlay { display: none; }
@@ -46,7 +46,7 @@
 .phx-approval > span { width: 5px; height: 5px; border-radius: 50%; background: #edac67; }
 .phx-direction > .phx-note { font-size: 12px; color: #ad9686; }
 .phx-footer { border-top: 1px solid #e8b88b24; padding-top: 20px; font: 9px/1.8 var(--mono); letter-spacing: 1px; color: #a48d7b; }
-.phx-loading { min-height: 100svh; display: grid; place-items: center; background: #100d13; color: #edc69c; font: 14px monospace; }
+.phx-loading { min-height: 100svh; display: grid; place-items: center; background: #2d2731; color: #edc69c; font: 14px monospace; }
 @media (max-width: 900px) {
   .phx-page { padding: 18px 6% 25px; }
   .phx-header { padding-bottom: 17px; gap: 15px; }
